@@ -1,6 +1,6 @@
 from torch import nn
 
-class LeNet5Basic(nn.Module):
+class LeNet5_v2(nn.Module):
     """Implementation of LeNet 5 architecture with decomposition of a 5×5 convolution into two 3×3 convolutions
     for Cyrillic character classification.
 
