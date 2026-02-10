@@ -112,4 +112,5 @@ class Trainer:
                 print(f" --> model saved to {save_path}")
 
         self.train_time = time.time() - start_global_time
+        print(f"Finished training.. Time: {self.train_time:.1f} sec")
         return self.history, self.train_time

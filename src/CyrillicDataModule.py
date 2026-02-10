@@ -163,7 +163,8 @@ class CyrillicDataModule:
                                   batch_size=self.batch_size,
                                   shuffle=False,
                                   num_workers=self.num_workers,
-                                  pin_memory=True)
+                                  # pin_memory=True
+        )
         return val_loader
 
     def get_test_dataloader(self):
@@ -176,7 +177,8 @@ class CyrillicDataModule:
                                   batch_size=self.batch_size,
                                   shuffle=False,
                                   num_workers=self.num_workers,
-                                  pin_memory=True)
+                                  # pin_memory=True
+                                 )
         return test_loader
 
     def get_classes(self):
