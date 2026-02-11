@@ -1,7 +1,7 @@
 from torch import nn
 
 class TinyVGG(nn.Module):
-    """Implementation of tiny vgg 5 architecture for Cyrillic character classification.
+    """Implementation of tiny vgg architecture for Cyrillic character classification.
 
     Network for image classification size of 32x32 (1 channel, grayscale), classifying into
     33 classes (Cyrillic letters). Output layer produces raw logits (without softmax).
