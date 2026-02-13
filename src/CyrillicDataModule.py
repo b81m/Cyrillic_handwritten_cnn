@@ -7,6 +7,7 @@ from torch.utils.data import DataLoader, Subset
 from src.transforms.InvertColors import InvertColors
 from sklearn.model_selection import train_test_split
 
+from src.transforms.RandomMorphology import RandomMorphology
 from src.utils import white_bg_loader
 
 
@@ -102,8 +103,13 @@ class CyrillicDataModule:
                 transforms.RandomApply([
                     transforms.ElasticTransform(alpha=50.0, sigma=5.0, fill=50)
                 ], p=0.1),
-                transforms.ToTensor(),
                 InvertColors(),
+                transforms.RandomChoice([
+                    RandomMorphology(kernel_size=3, p=1.0),
+                    RandomMorphology(kernel_size=5, p=1.0),
+                    transforms.Lambda(lambda x: x)
+                ], [0.4, 0.3,0.3]),
+                transforms.ToTensor(),
                 transforms.RandomErasing(p=0.5, scale=(0.02, 0.1), value=0),
                 transforms.Normalize(mean=self.mean, std=self.std)
             ])
